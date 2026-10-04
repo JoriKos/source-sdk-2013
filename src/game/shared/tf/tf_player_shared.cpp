@@ -753,6 +753,19 @@ bool CTFPlayer::IsAllowedToTaunt( void )
 		}
 	}
 
+	if ( IsPlayerClass( TF_CLASS_HEAVYWEAPONS ) )
+	{
+		if ( pActiveWeapon && pActiveWeapon->GetWeaponID() == TF_WEAPON_LUNCHBOX ) 
+		{
+			// Holding primary fire without ammo keeps Heavy's lunchboxes as the active weapon
+			// Taunting would still refill our health
+			if ( !pActiveWeapon->HasAmmo() )
+			{
+				return false;
+			}
+		}
+	}
+
 	if ( IsPlayerClass( TF_CLASS_SPY ) )
 	{
 		if ( m_Shared.IsStealthed() || m_Shared.InCond( TF_COND_STEALTHED_BLINK ) || 
